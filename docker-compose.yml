@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - CORS_ORIGINS=http://localhost:5173
+    volumes:
+      - ./api:/app
+      - ./reddit_research.py:/root-scripts/reddit_research.py
+      - ./yahoo_auction_research.py:/root-scripts/yahoo_auction_research.py
+      - ./amazon_japan_research.py:/root-scripts/amazon_japan_research.py
+      - ./mercari_japan_research.py:/root-scripts/mercari_japan_research.py
+      - ./yt_research.py:/root-scripts/yt_research.py
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
